@@ -3,7 +3,7 @@ title: "Kyuuby DV"
 github: "https://github.com/KYUUBYZ/Kyuuby_DV"
 description: "Kyuuby DV (Displaceable Visual)\n\nIm building a small but functional drone, its design it's inspired by the Tom Clancy's Rainbow Six Siege drone. \nIt will have a 3D printed enclosure and TPU printed wheels, using DC motors to move and of course a camera and a local hosted web app so you can see from its Visual (main concept of the project is having a Displaceable Visual)."
 created_at: "2026-11-19"
-total_time: "19h 48m"
+total_time: "22h"
 ---
 
 # November 19, 2026: I started researching for Kyuuby DV
@@ -159,3 +159,47 @@ Timelapse: https://lapse.hackclub.com/timelapse/Tw3CMgk31r7h
 Timelapse: https://lapse.hackclub.com/timelapse/0RgDyyytr9H4
 
 **Total time spent: 5h 48m**
+
+# December 11, 2026: KDV - Motors
+
+# KDV - Motors
+In this session i haven't done much: 
+- I looked for cheaper components.
+- I Made some changes in the power and torque of the motors.
+- I corrected my calculations.
+
+# -----------------------------------------------
+
+### As i just said, the first thing i did was looking for cheaper components (because i don't wanna abuse the money Fabricate gives me, you know), i tried to look on aliexpress and i found cheaper motors, but they weren't strong enough, so, to have a clear thought on how much it's costing as for now, i calculated how much it will cost in $ dollars and i found out to casually planning of spending around $400, which is too much in my opinion.
+### -
+
+#### So in the meantime, i realized there will surely be some cheaper IMX415 (the 4K 30fps camera) and in fact, there was, costing $30 less, i then found the right DC motors, this time with a *19:1 gear ratio* instead of the *30:1 gear ratio* i had before, found them in a [Polish shop](https://kamami.pl) so i don't have to pay EU taxes and international shipping (resulting in around $50 less) than from [Polulu shop](https://www.pololu.com/product/4691)(the original shop where i found the DC motors).
+# -----------------------------------
+
+### These are the calculations i came up with: 
+
+#### How to calculate the A from the torque: f(t) = 0.077 + 0.031t =
+= 0.077 + 0.031 × 42,8 = 1,404 A
+
+How to calculate ω: ω = RPM × 2π / 60 =
+= 200 × 2π / 60 = 20,94 rad/s
+
+How to calculate the Wout: t × ω =
+= 0,42 × 20,94 = 8,80 W
+
+How to calculate the V needed: V = (A × R) + (RPM × Ke) =
+= (1,404 × 7,74) + (200 × 0,0442) = 19,7 V
+
+How to calculate the PWM duty: V / V in =
+= 19,7 / 24 = 82%
+
+How to calculate the Efficiency: Wout / ( V × A ) =
+= 8,80 W / (19,7 × 1,404 = 27,66 W) = 31,8%
+# ----------------------------------- 
+## And this is the somewhat outcome from their chart:
+
+# ![](https://fabricate.hackclub-assets.com/515d0db03f5708661e8cf62cbe70670ef1809b65b9d7a82899dfa4224930eaa2/image-png/image.png)
+
+Timelapse: https://lapse.hackclub.com/timelapse/OUh_0X-RCbH6
+
+**Total time spent: 2h 12m**
